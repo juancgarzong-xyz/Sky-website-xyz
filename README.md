@@ -6,19 +6,23 @@ Sitio web oficial de **Skyrock Studio** — Estudio de mezcla, postproducción d
 
 Sitio estático en HTML/CSS/JS puro. No requiere build ni dependencias.
 
-## Deploy en GitHub Pages
+## Publicación en Vercel
 
-1. Sube este repositorio a GitHub
-2. Ve a **Settings → Pages**
-3. En **Source** selecciona la rama `main` y carpeta `/ (root)`
-4. Guarda — en 1-2 minutos el sitio estará en `https://tu-usuario.github.io/nombre-repo/`
+El sitio se publica en **Vercel**, conectado a este repositorio:
 
-## Dominio personalizado
+- Cada push a la rama `main` se publica solo en `https://sky-rock.co` (1-2 minutos).
+- Dirección de Vercel del proyecto: `https://sky-website-xyz.vercel.app`.
+- El estado de cada publicación aparece en el commit de GitHub (check "Vercel").
 
-Para usar `sky-rock.co`:
-1. En **Settings → Pages → Custom domain** escribe `sky-rock.co`
-2. Agrega un archivo `CNAME` con el contenido `sky-rock.co` (ya incluido en este repo)
-3. Configura el DNS en Cloudflare apuntando a GitHub Pages
+Para cambiar algo: editar los archivos, hacer commit y push a `main`. No hace falta subir archivos a mano en GitHub.
+
+## Dominio
+
+`sky-rock.co` usa los servidores de nombres (DNS) de Vercel; el dominio se administra en el panel de Vercel → **Settings → Domains**. El archivo `CNAME` viene de la época de GitHub Pages; Vercel no lo usa.
+
+## ZIP del sitio (manual)
+
+El workflow `.github/workflows/build.yml` arma `skyrock-site.zip` y lo publica como release `latest`. Solo corre a mano: **Actions → Build & Release ZIP → Run workflow**.
 
 ## Contacto
 
