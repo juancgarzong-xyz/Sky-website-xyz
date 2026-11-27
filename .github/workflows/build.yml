@@ -1,9 +1,7 @@
 name: Build & Release ZIP
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   build:
@@ -33,10 +31,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "Skyrock Site — ${{ github.event.head_commit.message }}"
+          name: "Skyrock Site — ${{ github.ref_name }} ${{ github.sha }}"
           body: |
             Actualización automática del sitio.
             **Commit:** `${{ github.sha }}`
-            **Fecha:** ${{ github.event.head_commit.timestamp }}
+            **Lanzado por:** ${{ github.actor }}
           files: skyrock-site.zip
           token: ${{ secrets.GITHUB_TOKEN }}
