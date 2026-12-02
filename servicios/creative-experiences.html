@@ -105,6 +105,15 @@
     .manifesto-text .accent { color: var(--accent); }
 
     /* CAPABILITIES */
+    #en-vivo { background: var(--dark); padding: 7rem 2.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    .live-grid { display: grid; gap: 3rem; align-items: center; }
+    @media (min-width: 900px) { .live-grid { grid-template-columns: minmax(0, 360px) 1fr; gap: 5rem; } }
+    .live-video { width: 100%; height: auto; max-width: 360px; aspect-ratio: 9 / 16; background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); display: block; margin: 0 auto; }
+    .live-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.55); line-height: 2; margin-top: 2rem; }
+    .live-meta span { color: var(--accent); }
+    .live-text p { color: rgba(255,255,255,0.7); line-height: 1.8; max-width: 520px; }
+    #en-vivo .section-title { margin-bottom: 2rem; }
+    #en-vivo .label { color: var(--accent); }
     #capacidades { background: #0a0a0a; padding: 7rem 2.5rem; }
     .label { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.45em; color: var(--accent-accessible); margin-bottom: 1rem; }
     .section-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 4rem; color: #fff; }
@@ -171,6 +180,7 @@
     .reveal.on { opacity:1; transform:translateY(0); }
     @media(prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
   </style>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -225,6 +235,21 @@
       Desde una sesión íntima hasta una activación tecnológica o una puesta en escena —
       <strong>acompañamos el proceso completo:</strong> concepto, diseño, producción, captura y entrega.
     </p>
+  </div>
+</section>
+
+<!-- EN VIVO -->
+<section id="en-vivo">
+  <div class="container live-grid">
+    <video class="live-video reveal" controls playsinline preload="none" poster="../assets/video/emeb-visuales-en-vivo.jpg" width="720" height="1280" aria-label="Video: visuales en vivo de Skyrock en el Teatro Ensueño, EMEB 2026">
+      <source src="../assets/video/emeb-visuales-en-vivo.mp4" type="video/mp4" />
+    </video>
+    <div class="live-text">
+      <p class="label reveal">En vivo</p>
+      <h2 class="section-title reveal">Un clic en la consola,<br /><em>el teatro entero cambia.</em></h2>
+      <p class="reveal">Visuales en vivo operados desde la consola durante el concierto: la imagen responde a la música en tiempo real y se vuelve parte de la puesta en escena.</p>
+      <p class="live-meta reveal">Teatro Ensueño · <span>EMEB 2026</span><br />Calentanos Brass Band</p>
+    </div>
   </div>
 </section>
 
