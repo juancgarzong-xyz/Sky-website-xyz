@@ -84,7 +84,7 @@
       height: 80px;
       display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem;
     }
-    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 12px; margin-left: -12px; background: none; border: none; cursor: pointer; min-width: 44px; min-height: 44px; justify-content: center; }
+    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 12px; margin-left: -12px; background: none; border: none; cursor: pointer; color: inherit; min-width: 44px; min-height: 44px; justify-content: center; }
     .hamburger span { display: block; height: 1px; background: currentColor; transition: opacity 0.2s; }
     .hamburger span:nth-child(1) { width: 28px; }
     .hamburger span:nth-child(2) { width: 28px; }
@@ -108,7 +108,17 @@
     .nav-anchors { display: none; align-items: center; gap: 1.75rem; opacity: 0.8; }
     .nav-anchors a:hover { opacity: 1; }
     .nav-lang { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); }
-    @media (min-width: 768px) { .nav-anchors { display: flex; } }
+    @media (min-width: 768px) { .nav-anchors { display: flex; } .hamburger { visibility: hidden; } }
+    @media (max-width: 767px) {
+      .nav-anchors.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+        position: fixed; top: 80px; left: 0; right: 0;
+        background: #0a0a0a; color: #fff; opacity: 1;
+        padding: 0.5rem 2.5rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+        font-size: 12px;
+      }
+      .nav-anchors.open a { display: flex; align-items: center; min-height: 48px; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    }
 
     /* ---- HERO ---- */
     .hero {
@@ -467,7 +477,7 @@
 <a href="#main-content" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:999;background:#198d99;color:#fff;padding:8px 16px;font-weight:700;" onfocus="this.style.left='0';this.style.width='auto';this.style.height='auto'" onblur="this.style.left='-9999px';this.style.width='1px';this.style.height='1px'">Skip to main content</a>
 <nav id="main-nav" aria-label="Navegación principal">
   <div class="nav-inner">
-    <button class="hamburger" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-anchors">
+    <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-anchors">
       <span></span><span></span><span></span>
     </button>
     <a href="#top" class="nav-brand">
@@ -475,7 +485,7 @@
       <picture><source srcset="../assets/logo-black.webp" type="image/webp" /><img src="../assets/logo-black.png" alt="Skyrock Studio" class="nav-logo-black" /></picture>
     </a>
     <div class="nav-links">
-      <div class="nav-anchors">
+      <div class="nav-anchors" id="nav-anchors">
         <a href="#servicios">Services</a>
         <a href="#portafolio">Portfolio</a>
         <a href="#contacto">Contact</a>
@@ -519,8 +529,8 @@
         Skyrock Studio is a creative studio in Bogotá specializing in audio mix, post-production and audiovisual content. With credits in Colombian feature films and series, we help artists, directors, producers and creative teams transform ideas into a sonic identity.
       </p>
       <div class="hero-ctas">
-        <a href="#contacto" aria-label="Agendar reunión — ir al formulario de contacto"><button class="btn-primary">Book a meeting</button></a>
-        <a href="#servicios"><button class="btn-ghost">Our services</button></a>
+        <a href="#contacto" class="btn-primary" aria-label="Agendar reunión — ir al formulario de contacto">Book a meeting</a>
+        <a href="#servicios" class="btn-ghost">Our services</a>
       </div>
     </div>
   </div>
@@ -673,7 +683,7 @@
       <!-- Cards injected by JS -->
     </div>
     <div class="portfolio-footer">
-      <a href="#contacto"><button class="btn-secondary">Want a project like these? →</button></a>
+      <a href="#contacto" class="btn-secondary">Want a project like these? →</a>
     </div>
   </div>
 </section>
@@ -909,6 +919,20 @@
 </footer>
 
 <script>
+  // Mobile menu
+  (function () {
+    var btn = document.querySelector('.hamburger');
+    var menu = document.getElementById('nav-anchors');
+    if (!btn || !menu) return;
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  })();
   // Scroll nav
   const nav = document.getElementById('main-nav');
   window.addEventListener('scroll', () => {
