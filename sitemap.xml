@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sky-rock.co/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/" />
+  </url>
+  <url><loc>https://sky-rock.co/servicios/audio-cine.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://sky-rock.co/servicios/content-capture.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://sky-rock.co/servicios/creative-experiences.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://sky-rock.co/formulario.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://sky-rock.co/politica-privacidad.html</loc><lastmod>2026-12-02</lastmod></url>
+</urlset>
