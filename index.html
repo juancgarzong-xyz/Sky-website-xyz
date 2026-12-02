@@ -84,7 +84,7 @@
       height: 80px;
       display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem;
     }
-    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 12px; margin-left: -12px; background: none; border: none; cursor: pointer; min-width: 44px; min-height: 44px; justify-content: center; }
+    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 12px; margin-left: -12px; background: none; border: none; cursor: pointer; color: inherit; min-width: 44px; min-height: 44px; justify-content: center; }
     .hamburger span { display: block; height: 1px; background: currentColor; transition: opacity 0.2s; }
     .hamburger span:nth-child(1) { width: 28px; }
     .hamburger span:nth-child(2) { width: 28px; }
@@ -108,7 +108,17 @@
     .nav-anchors { display: none; align-items: center; gap: 1.75rem; opacity: 0.8; }
     .nav-anchors a:hover { opacity: 1; }
     .nav-lang { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); }
-    @media (min-width: 768px) { .nav-anchors { display: flex; } }
+    @media (min-width: 768px) { .nav-anchors { display: flex; } .hamburger { visibility: hidden; } }
+    @media (max-width: 767px) {
+      .nav-anchors.open {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+        position: fixed; top: 80px; left: 0; right: 0;
+        background: #0a0a0a; color: #fff; opacity: 1;
+        padding: 0.5rem 2.5rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+        font-size: 12px;
+      }
+      .nav-anchors.open a { display: flex; align-items: center; min-height: 48px; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    }
 
     /* ---- HERO ---- */
     .hero {
@@ -487,7 +497,7 @@
       <picture><source srcset="assets/logo-black.webp" type="image/webp" /><img src="assets/logo-black.png" alt="Skyrock Studio" class="nav-logo-black" /></picture>
     </a>
     <div class="nav-links">
-      <div class="nav-anchors">
+      <div class="nav-anchors" id="nav-anchors">
         <a href="#servicios">Servicios</a>
         <a href="#portafolio">Portafolio</a>
         <a href="#contacto">Contacto</a>
@@ -531,8 +541,8 @@
         Skyrock Studio es un estudio creativo en Bogotá especializado en mezcla, postproducción de audio y producción de contenido audiovisual. Con experiencia en largometrajes, series y cortometrajes colombianos, acompañamos a artistas, directores, productores y equipos audiovisuales a transformar ideas en una identidad sonora.
       </p>
       <div class="hero-ctas">
-        <a href="#contacto" aria-label="Agendar reunión — ir al formulario de contacto"><button class="btn-primary">Agendar reunión</button></a>
-        <a href="#servicios"><button class="btn-ghost">Ver servicios</button></a>
+        <a href="#contacto" class="btn-primary" aria-label="Agendar reunión — ir al formulario de contacto">Agendar reunión</a>
+        <a href="#servicios" class="btn-ghost">Ver servicios</a>
       </div>
     </div>
   </div>
@@ -683,7 +693,7 @@
       <!-- Cards injected by JS -->
     </div>
     <div class="portfolio-footer">
-      <a href="#contacto"><button class="btn-secondary">¿Quieres un proyecto como estos? →</button></a>
+      <a href="#contacto" class="btn-secondary">¿Quieres un proyecto como estos? →</a>
     </div>
   </div>
 </section>
@@ -919,6 +929,20 @@
 </footer>
 
 <script>
+  // Menú móvil
+  (function () {
+    var btn = document.querySelector('.hamburger');
+    var menu = document.getElementById('nav-anchors');
+    if (!btn || !menu) return;
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    }
+    btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  })();
   // Scroll nav
   const nav = document.getElementById('main-nav');
   window.addEventListener('scroll', () => {
