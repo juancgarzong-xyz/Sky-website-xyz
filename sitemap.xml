@@ -12,9 +12,53 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/" />
   </url>
-  <url><loc>https://sky-rock.co/servicios/audio-cine.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sky-rock.co/servicios/content-capture.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sky-rock.co/servicios/creative-experiences.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://sky-rock.co/formulario.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url>
+    <loc>https://sky-rock.co/servicios/audio-cine.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/audio-cine.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/audio-film.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/en/services/audio-film.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/audio-cine.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/audio-film.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/servicios/content-capture.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/content-capture.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/content-capture.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/en/services/content-capture.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/content-capture.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/content-capture.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/servicios/creative-experiences.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/creative-experiences.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/creative-experiences.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/en/services/creative-experiences.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/servicios/creative-experiences.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/services/creative-experiences.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/formulario.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/formulario.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/contact.html" />
+  </url>
+  <url>
+    <loc>https://sky-rock.co/en/contact.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://sky-rock.co/formulario.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://sky-rock.co/en/contact.html" />
+  </url>
   <url><loc>https://sky-rock.co/politica-privacidad.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
