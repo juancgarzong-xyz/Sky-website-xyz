@@ -120,6 +120,8 @@
     .success-state a { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); margin-top: 1rem; }
 
     /* FOOTER MINI */
+    .form-error { margin-top: 1rem; padding: 0.9rem 1rem; border-left: 3px solid #b3261e; background: rgba(179,38,30,0.07); color: #8c1d18; font-size: 13px; line-height: 1.5; }
+    .form-error a { color: inherit; text-decoration: underline; }
     .form-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--muted); text-align: center; }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -219,6 +221,7 @@
 
         <button type="submit" class="btn-submit" id="btn-submit">Send project →</button>
 
+        <p class="form-error" id="form-error" role="alert" hidden>We couldn't send your message. Check your connection and try again, or <a href="https://calendly.com/skyrock-co/30min" target="_blank" rel="noopener">book a call</a>.</p>
         <p class="form-footer">Your information is confidential and will not be shared.</p>
       </form>
     </div>
@@ -252,13 +255,21 @@
     const fecha        = document.getElementById('fecha').value.trim();
     const presupuesto  = document.getElementById('presupuesto').value;
 
+    const errBox = document.getElementById('form-error');
+    errBox.hidden = true;
     try {
-      await fetch(e.target.action, {
+      const res = await fetch(e.target.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto, idioma: 'en' })
       });
-    } catch (_) {}
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (_) {
+      errBox.hidden = false;
+      btn.textContent = 'Send project →';
+      btn.disabled = false;
+      return;
+    }
 
     document.getElementById('form-wrap').style.display = 'none';
     document.getElementById('success').classList.add('show');
