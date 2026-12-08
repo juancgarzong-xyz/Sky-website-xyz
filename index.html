@@ -351,6 +351,12 @@
       .project-img-wrap img, .project-overlay { transition: none !important; }
       .project-card.in-focus .project-img-wrap img { transform: none; }
     }
+    .project-card.has-link { cursor: pointer; }
+    .project-link { display: block; color: inherit; text-decoration: none; }
+    .project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .project-arrow { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; transition: transform 0.2s; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (hover: hover) and (pointer: fine) { .project-card.has-link:hover .project-arrow { transform: translate(4px, -4px); } }
     .project-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .project-cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent); margin-bottom: 8px; }
     .project-title { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
@@ -441,6 +447,8 @@
       padding: 1rem; font-weight: 600; font-size: 14px; letter-spacing: -0.01em;
       border: none; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans);
     }
+    .form-error { margin-top: 1rem; padding: 0.9rem 1rem; border-left: 3px solid #b3261e; background: rgba(179,38,30,0.08); color: inherit; font-size: 13px; line-height: 1.5; }
+    .form-error a { color: inherit; text-decoration: underline; }
     .btn-submit:hover { background: var(--accent); color: #ffffff; box-shadow: var(--shadow-glow-accent); }
     .form-success { padding: 4rem; text-align: center; }
     .form-success-icon { width: 40px; height: 40px; color: var(--accent); margin: 0 auto 1.5rem; }
@@ -908,6 +916,7 @@
           </div>
         </div>
         <button type="submit" class="btn-submit">Enviar proyecto →</button>
+        <p class="form-error" id="form-error" role="alert" hidden>No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o <a href="https://calendly.com/skyrock-co/30min" target="_blank" rel="noopener">agenda una llamada</a>.</p>
       </form>
     </div>
   </div>
@@ -988,14 +997,14 @@
 
   // Portfolio
   const PROJECTS = [
-    { title: 'Perros de Niebla', category: 'Film', result: 'Co-producción de canción original · Dir. Andrés Mossos', img: 'assets/portfolio-perros.jpg', webp: 'assets/portfolio-perros.webp' },
-    { title: 'Perros de Niebla · Película', category: 'Film', result: 'Mezcla · Música original Carlos Dudley', img: 'assets/portfolio-perros2.jpg', webp: 'assets/portfolio-perros2.webp' },
-    { title: 'Me Late Que Sí · Netflix', category: 'Film', result: 'Asistente de ingeniería y producción · Música original Simón Mejía', img: 'assets/portfolio-melate.jpg', webp: 'assets/portfolio-melate.webp' },
-    { title: 'Alix · Película', category: 'Film', result: 'Asistente de ingeniería y producción · Música original Simón Mejía', img: 'assets/portfolio-alix.jpg', webp: 'assets/portfolio-alix.webp' },
-    { title: 'Mad Tree · Movistar Arena', category: 'Experiences', result: 'Diseño de Luces', img: 'assets/portfolio-madtree.jpg', webp: 'assets/portfolio-madtree.webp' },
-    { title: 'Nidia Góngora Sinfónico · Teatro Colón', category: 'Experiences', result: 'Diseño de Luces', img: 'assets/portfolio-nidia.jpg', webp: 'assets/portfolio-nidia.webp' },
+    { title: 'Perros de Niebla', url: 'https://es.rollingstone.com/critica-perros-de-niebla', category: 'Film', result: 'Co-producción de canción original · Dir. Andrés Mossos', img: 'assets/portfolio-perros.jpg', webp: 'assets/portfolio-perros.webp' },
+    { title: 'Perros de Niebla · Película', url: 'https://es.rollingstone.com/critica-perros-de-niebla', category: 'Film', result: 'Mezcla · Música original Carlos Dudley', img: 'assets/portfolio-perros2.jpg', webp: 'assets/portfolio-perros2.webp' },
+    { title: 'Me Late Que Sí · Netflix', url: 'https://www.justwatch.com/co/serie/me-late-que-si', category: 'Film', result: 'Asistente de ingeniería y producción · Música original Simón Mejía', img: 'assets/portfolio-melate.jpg', webp: 'assets/portfolio-melate.webp' },
+    { title: 'Alix · Película', url: 'https://www.primevideo.com/detail/0HSLAT06HU2W2TS9LUQ145EFZB', category: 'Film', result: 'Asistente de ingeniería y producción · Música original Simón Mejía', img: 'assets/portfolio-alix.jpg', webp: 'assets/portfolio-alix.webp' },
+    { title: 'Mad Tree · Movistar Arena', url: 'https://www.eltiempo.com/cultura/musica-y-libros/entre-solos-de-guitarra-pogos-y-gritos-guturales-asi-se-vivio-el-primer-concierto-de-avenged-sevenfold-en-colombia-3525867', category: 'Experiences', result: 'Diseño de Luces', img: 'assets/portfolio-madtree.jpg', webp: 'assets/portfolio-madtree.webp' },
+    { title: 'Nidia Góngora Sinfónico · Teatro Colón', url: 'https://cambiocolombia.com/cultura/articulo/2025/11/nidia-gongora-y-su-maravilla-de-pacifico-llegan-al-teatro-colon/', category: 'Experiences', result: 'Diseño de Luces', img: 'assets/portfolio-nidia.jpg', webp: 'assets/portfolio-nidia.webp' },
     { title: 'Luna Llena Salsa Band', category: 'Experiences', result: 'VJ · Lanzamiento video clip Corazón Dispuesto', img: 'assets/portfolio-lunallena.jpg', webp: 'assets/portfolio-lunallena.webp' },
-    { title: 'Luna Llena · Salsa al Parque 2023 & 2025', category: 'Experiences', result: 'Diseño de luces y VJ', img: 'assets/portfolio-salsaparque.jpg', webp: 'assets/portfolio-salsaparque.webp' },
+    { title: 'Luna Llena · Salsa al Parque 2023 & 2025', url: 'https://bogota.gov.co/mi-ciudad/cultura-recreacion-y-deporte/orquesta-de-salsa-de-bogota-luna-llena-en-salsa-al-parque-2025', category: 'Experiences', result: 'Diseño de luces y VJ', img: 'assets/portfolio-salsaparque.jpg', webp: 'assets/portfolio-salsaparque.webp' },
     { title: 'Recitales Emmat', category: 'Experiences', result: 'Diseño de luces y videomapping', img: 'assets/portfolio-emmat.jpg', webp: 'assets/portfolio-emmat.webp' },
   ];
 
@@ -1005,7 +1014,8 @@
   function renderProjects() {
     const filtered = currentFilter === 'Todos' ? PROJECTS : PROJECTS.filter(p => p.category === currentFilter);
     grid.innerHTML = filtered.map(p => `
-      <article class="project-card reveal">
+      <article class="project-card reveal${p.url ? ' has-link' : ''}">
+        ${p.url ? `<a class="project-link" href="${p.url}" target="_blank" rel="noopener">` : ''}
         <div class="project-img-wrap">
           ${p.webp
             ? `<picture><source srcset="${p.webp}" type="image/webp" /><img src="${p.img}" alt="${p.title}" loading="lazy" /></picture>`
@@ -1019,7 +1029,9 @@
             <h3 class="project-title">${p.title}</h3>
             <p class="project-result">${p.result}</p>
           </div>
+          ${p.url ? `<svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg><span class="sr-only">(se abre en una pestaña nueva)</span>` : ''}
         </div>
+        ${p.url ? '</a>' : ''}
       </article>
     `).join('');
     // Foco al hacer scroll en pantallas táctiles
@@ -1067,13 +1079,21 @@
     const fecha        = document.getElementById('fecha').value.trim();
     const presupuesto  = document.getElementById('presupuesto').value;
 
+    const errBox = document.getElementById('form-error');
+    errBox.hidden = true;
     try {
-      await fetch('https://formspree.io/f/mojodppv', {
+      const res = await fetch('https://formspree.io/f/mojodppv', {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto })
       });
-    } catch (_) {}
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (_) {
+      errBox.hidden = false;
+      btn.textContent = 'Enviar proyecto →';
+      btn.disabled = false;
+      return;
+    }
 
     document.getElementById('contact-form-wrap').innerHTML = `
       <div class="form-success">

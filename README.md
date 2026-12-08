@@ -28,4 +28,4 @@ El workflow `.github/workflows/build.yml` arma `skyrock-site.zip` y lo publica c
 
 - Email: skyrock_co@gmail.com
 - WhatsApp: +57 312 582 8428
-- Dirección: Cra. 53 #103b - 42, Bogotá, Colombia
+- Dirección: Cr 53 #104B - 35 of 709, Bogotá, Colombia
