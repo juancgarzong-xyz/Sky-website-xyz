@@ -516,6 +516,7 @@
   }
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/origen.js"></script>
 </head>
 <body>
 
@@ -915,6 +916,18 @@
             </select>
           </div>
         </div>
+        <div class="form-field">
+          <label class="form-label" for="como-nos-conociste">¿Cómo nos conociste? <span style="font-weight:400;opacity:0.6">(opcional)</span></label>
+          <select class="form-select" id="como-nos-conociste" name="como_nos_conociste">
+              <option value="">Seleccionar</option>
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="google">Google</option>
+              <option value="recomendacion">Recomendación</option>
+              <option value="ya-cliente">Ya trabajamos juntos</option>
+              <option value="otro">Otro</option>
+          </select>
+        </div>
         <button type="submit" class="btn-submit">Enviar proyecto →</button>
         <p class="form-error" id="form-error" role="alert" hidden>No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o <a href="https://calendly.com/skyrock-co/30min" target="_blank" rel="noopener">agenda una llamada</a>.</p>
       </form>
@@ -1078,6 +1091,7 @@
     const idea         = document.getElementById('idea').value.trim();
     const fecha        = document.getElementById('fecha').value.trim();
     const presupuesto  = document.getElementById('presupuesto').value;
+    const como_nos_conociste = document.getElementById('como-nos-conociste').value;
 
     const errBox = document.getElementById('form-error');
     errBox.hidden = true;
@@ -1085,7 +1099,7 @@
       const res = await fetch('https://formspree.io/f/mojodppv', {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto })
+        body: JSON.stringify(Object.assign({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto, como_nos_conociste }, window.skyOrigen ? window.skyOrigen() : {}))
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
     } catch (_) {

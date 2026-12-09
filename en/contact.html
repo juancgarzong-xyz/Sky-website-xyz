@@ -125,6 +125,7 @@
     .form-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--muted); text-align: center; }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/origen.js"></script>
 </head>
 <body>
 
@@ -219,6 +220,19 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="como-nos-conociste">How did you hear about us? <span style="font-weight:400;opacity:0.6">(optional)</span></label>
+          <select id="como-nos-conociste" name="como_nos_conociste">
+              <option value="">Select</option>
+              <option value="instagram">Instagram</option>
+              <option value="tiktok">TikTok</option>
+              <option value="google">Google</option>
+              <option value="recomendacion">Referral</option>
+              <option value="ya-cliente">We have worked together before</option>
+              <option value="otro">Other</option>
+          </select>
+        </div>
+
         <button type="submit" class="btn-submit" id="btn-submit">Send project →</button>
 
         <p class="form-error" id="form-error" role="alert" hidden>We couldn't send your message. Check your connection and try again, or <a href="https://calendly.com/skyrock-co/30min" target="_blank" rel="noopener">book a call</a>.</p>
@@ -254,6 +268,7 @@
     const idea         = document.getElementById('idea').value.trim();
     const fecha        = document.getElementById('fecha').value.trim();
     const presupuesto  = document.getElementById('presupuesto').value;
+    const como_nos_conociste = document.getElementById('como-nos-conociste').value;
 
     const errBox = document.getElementById('form-error');
     errBox.hidden = true;
@@ -261,7 +276,7 @@
       const res = await fetch(e.target.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto, idioma: 'en' })
+        body: JSON.stringify(Object.assign({ nombre, empresa, correo, tipo_proyecto, idea, fecha, presupuesto, idioma: 'en', como_nos_conociste }, window.skyOrigen ? window.skyOrigen() : {}))
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
     } catch (_) {
