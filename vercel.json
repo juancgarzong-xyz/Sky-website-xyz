@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/links/insta", "destination": "/links.html?utm_source=instagram&utm_medium=bio", "permanent": false },
+    { "source": "/links/instagram", "destination": "/links.html?utm_source=instagram&utm_medium=bio", "permanent": false },
+    { "source": "/links/tiktok", "destination": "/links.html?utm_source=tiktok&utm_medium=bio", "permanent": false },
+    { "source": "/links/TikTok", "destination": "/links.html?utm_source=tiktok&utm_medium=bio", "permanent": false }
+  ]
+}
